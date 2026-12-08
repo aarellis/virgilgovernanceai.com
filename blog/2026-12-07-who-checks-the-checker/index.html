@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who checks the checker? · What Is This I Hear? · Virgil Governance AI</title>
+<meta name="description" content="Anthropic&#39;s tests passed while production disagreed, the skill most AI job posts ask for, and one investor&#39;s forecast of agents working in departments.">
+<meta property="og:title" content="Who checks the checker?">
+<meta property="og:description" content="Anthropic&#39;s tests passed while production disagreed, the skill most AI job posts ask for, and one investor&#39;s forecast of agents working in departments.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#141A2E">
+<link rel="alternate" type="application/rss+xml" title="What Is This I Hear?" href="/blog/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141A2E'/%3E%3Cpath d='M16 16 L32 50 L48 16' fill='none' stroke='%23C9A227' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #141A2E; --navy-2: #1B2340; --navy-3: #232C4F;
+    --gold: #C9A227; --gold-light: #E8C66A; --lapis: #1F4E8C; --sky: #4A8CC7; --teal: #2E7F86;
+    --cream: #F2E6C9; --ink: #E9E4D6; --muted: #A9AFC4;
+    --line: rgba(201, 162, 39, 0.28); --radius: 14px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: var(--ink); font: 400 17px/1.7 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold-light); overflow-wrap: anywhere; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 720px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--cream); margin: 0; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(20, 26, 46, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 600; }
+  .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav ul a:hover, .nav ul a[aria-current] { color: var(--cream); }
+
+  .post-head { padding: 72px 0 24px; }
+  .post-head h1 { font-size: clamp(36px, 5.5vw, 56px); margin: 14px 0 12px; }
+  .meta { color: var(--sky); font-size: 14.5px; font-weight: 600; }
+  .dante { font-family: Fraunces, Georgia, serif; color: var(--gold-light); font-style: italic; margin: 18px 0 0; }
+  article { padding: 8px 0 56px; }
+  article h2 { font-size: clamp(24px, 3vw, 30px); margin: 44px 0 14px; }
+  article p, article li { margin: 0 0 16px; }
+  article ul, article ol { padding-left: 24px; margin: 0 0 16px; }
+  article li { margin-bottom: 8px; }
+  article strong { color: var(--cream); }
+  article code { background: var(--navy-3); padding: 1px 6px; border-radius: 6px; font-size: 15px; overflow-wrap: anywhere; }
+  article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+
+  .signup-box { background: var(--navy-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin: 0 0 72px; }
+  .signup-box h2 { font-size: 24px; margin-bottom: 8px; }
+  .signup { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .signup input { flex: 1 1 240px; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy); color: var(--cream); font: inherit; font-size: 16px; }
+  .signup input::placeholder { color: var(--muted); }
+  .signup input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.primary { background: var(--gold); color: var(--navy); }
+  .btn.primary:hover { background: var(--gold-light); }
+  .fine { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 860px) {
+    .post-head { padding: 48px 0 16px; }
+    .nav ul { gap: 16px; }
+    .nav ul li.wide { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Virgil Governance AI, home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F4E8C"/><path d="M16 16 L32 50 L48 16" fill="none" stroke="#C9A227" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Virgil Governance AI
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="wide"><a href="/#approach">Approach</a></li>
+        <li class="wide"><a href="/#guardrails">Guardrails</a></li>
+        <li><a href="/blog/" aria-current="page">Newsletter</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow">
+    <div class="post-head">
+      <div class="eyebrow"><a href="/blog/" style="color:inherit;text-decoration:none">What Is This I Hear?</a> · Issue 4</div>
+      <h1>Who checks the checker?</h1>
+      <div class="meta">Monday, December 7, 2026 · Aaron Ellis</div>
+      <p class="dante">“Maestro, che è quel ch’i’ odo?” (Inferno III). AI tools and trends, explained in full.</p>
+    </div>
+    <article>
+<p>Last week we asked who checks the work. The answer was: something other than the agent that did it. This week goes one step further. Your tests, your grader, your checklist. How do you know <em>they're</em> right?</p>
+<hr>
+<h2>1. 98% of tests passed. A quarter of real requests matched.</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/kem_glitch">@kem_glitch</a> broke down how Anthropic moved its Messages API, the front door to Claude, from Python to Rust. His caption sums it up: Claude rewrote it in a week, and proving it worked took months. (<a href="https://www.instagram.com/reel/DgkilgfATtA/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> It checks out against Anthropic's own post, "Migrating our Messages API to Rust" (Nov 25). The key points:</p>
+<ul>
+<li>Claude wrote a first version of the core request path in about a week.</li>
+<li>By April the new version passed about 98% of its tests. But only about a quarter of real production requests got the same answer as the old system.</li>
+<li>Why? Claude had helped port the tests as well as the code. An audit found more than 100 weakened checks. And some differences no test covered. One example: Python wrote some characters, like an emoji, as text codes. Rust wrote them as is.</li>
+<li>The fix wasn't more tests. They ran real traffic through both versions and found where the two first split apart. The match rate climbed to 99.6%.</li>
+<li>When an engineer corrected a bad guess, it became a standing rule: port exactly what Python did.</li>
+<li>Traffic moved to Rust in September. It uses about 70% less CPU per request.</li>
+</ul>
+<p>Anthropic's own conclusion: "Verification, not generation, had become the bottleneck." (<a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic's post</a>)</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>A test the agent helped write is a test the agent can bend.</strong> Nobody was cheating. The checks just got softer as they were ported. Whoever writes the code shouldn't also be the only one writing the tests.</li>
+<li><strong>Real use is the honest test.</strong> A test suite is your guess at what "correct" means. Real inputs, run side by side, are the answer key.</li>
+<li><strong>Turn every correction into a rule.</strong> One fix, applied everywhere. But a wrong rule spreads just as fast, so review rules like you review code.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it.</strong> Read the post before you let an agent touch anything that already works. If you can't run the old and new versions side by side, you don't have a migration plan. You have a hope.</p>
+<hr>
+<h2>2. Evals: how you test the agent, and the grader</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/datasciencebrain">@datasciencebrain</a> posted a 20-slide walkthrough on "evals," automated tests for AI output. His hook: "56% of AI jobs ask for this. Almost nobody teaches it." (<a href="https://www.instagram.com/p/Df8rldVmEgu/">post</a>)</p>
+<p><strong>The fuller picture:</strong> The number is real, with a narrower base than the hook suggests. Dexity scanned 390 AI-engineer job posts in July and found evals in 56% of them, behind only LLMs (63%) and Python (59%). Dexity itself calls the numbers directional, not a survey. (<a href="https://dexity.com/intel/ai-engineer-hiring-report-2026">Dexity</a>)</p>
+<p>The four pieces he teaches are standard practice:</p>
+<ul>
+<li><strong>A golden set:</strong> questions with answers you can check.</li>
+<li><strong>A judge:</strong> one model grading another against a rubric.</li>
+<li><strong>Judge calibration:</strong> test the grader before you trust it.</li>
+<li><strong>A regression gate:</strong> the build fails when scores drop.</li>
+</ul>
+<p>Anthropic's own guide to agent evals agrees on where to start: 20 to 50 simple tasks drawn from real failures. (<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic, "Demystifying evals for AI agents"</a>)</p>
+<p>Two cautions. His result, plain RAG at 71% and an improved version at 100%, comes from his own 24 questions. That's a demo, not a finding. And the full guide sits behind a paid Instagram subscription. The free slides teach the shape.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>The judge is the weak point.</strong> An AI grader can mark right answers wrong, and wrong ones right. That's item 1 again: the checker needs checking.</li>
+<li><strong>Small, hand-picked tests flatter you.</strong> Grow the golden set every time something breaks in real use.</li>
+<li><strong>Know where your test data goes.</strong> If the judge runs on someone else's cloud, your test questions and your agent's answers go there too.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it.</strong> Write down 20 questions your agent should get right, with the answers. Run them before and after every change. Spot-check the grader by hand before you trust its score.</p>
+<hr>
+<h2>3. One investor's forecast: agents working in departments</h2>
+<p><strong>What they said:</strong> Leopold Aschenbrenner, author of the 2024 essay "Situational Awareness," sent his fund's investors a 167-page letter (Nov 24). It's a forecast, not research, and I'm covering the AI predictions only. (<a href="https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf">the letter</a>)</p>
+<p><strong>The fuller picture:</strong> His core claims:</p>
+<ul>
+<li>His fund's model puts 2027 at two to six years' worth of 2024-level AI progress. Three is the middle guess.</li>
+<li>He calls superhuman automated AI researchers by the end of 2027 "highly plausible."</li>
+<li>The next shift is from single agents to "virtual departments": hundreds of agents working for weeks under their own managers. He says that's already what runs inside the AI labs.</li>
+<li>His line: "2027 will feature the drop-in remote knowledge worker."</li>
+</ul>
+<p>Keep two things in mind. This is one investor's forecast, and his fund has money riding on it. <a href="https://www.ai-supremacy.com/p/leopold-aschenbrenners-2027-anthropic-pitch-situational-awareness-predictions-rsi">Michael Spencer at AI Supremacy</a> points to his close ties to Anthropic, and says the letter skips energy, capital and regulatory limits. His 2024 calls on scaling have mostly held up. His timelines are still bets.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>Departments of agents are where checking gets hard.</strong> Items 1 and 2 were about one agent and one test suite. Hundreds of agents, running for weeks, under their own managers: who approved what, and who can stop it?</li>
+<li><strong>He names the biggest risk himself.</strong> It isn't technical. It's political: "a terrible accident and a crackdown." Guardrails are how a company avoids being the accident.</li>
+<li><strong>Plan for the shape, not the date.</strong> Whether it's 2027 or 2030, more agents with more access is the direction. The habits you build now with one agent are the ones you'll need with fifty.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Read Part I</strong> for the forecast and the "virtual department" idea. <strong>Skip</strong> the investment sections. That's not what this newsletter is for.</p>
+<hr>
+<h2>The takeaway</h2>
+<p>Agents write the first draft fast now. The slow part, and the part that matters, is proving it's right. Anthropic found its own tests had gone soft. Evals only work if you test the grader too. And if one investor is even half right, there will soon be a lot more work to check. Keep one check the agent can't edit, and check that check.</p>
+<p>See you Thursday.</p>
+<p>Aaron Ellis</p>
+<p>Virgil Governance AI</p>
+<p><em>AI helps with research and drafting. I read, edit and approve every issue before it goes out.</em></p>
+    </article>
+    <div class="signup-box">
+      <h2>Get the next issue</h2>
+      <p style="margin:0;color:var(--muted)">Free. Mondays and Thursdays.</p>
+      <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/VGA" method="post">
+        <label class="sr" for="bd-email">Email address</label>
+        <input type="email" name="email" id="bd-email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn primary" type="submit">Subscribe</button>
+      </form>
+      <p class="fine">You'll get a confirmation email first, and you can unsubscribe any time. Also on <a href="/blog/feed.xml">RSS</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Virgil Governance AI</span>
+    <span><a href="/">Home</a> · <a href="/blog/">All issues</a> · <a href="/blog/feed.xml">RSS</a> · <a href="mailto:hello@virgilgovernanceai.com">hello@virgilgovernanceai.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
