@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who presses the button? · What Is This I Hear? · Virgil Governance AI</title>
+<meta name="description" content="A stolen API key that ran up $82,314 in two days, a free office of AI agents that asks before it sends, and a job-search agent that won&#39;t apply for you.">
+<meta property="og:title" content="Who presses the button?">
+<meta property="og:description" content="A stolen API key that ran up $82,314 in two days, a free office of AI agents that asks before it sends, and a job-search agent that won&#39;t apply for you.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#141A2E">
+<link rel="alternate" type="application/rss+xml" title="What Is This I Hear?" href="/blog/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141A2E'/%3E%3Cpath d='M16 16 L32 50 L48 16' fill='none' stroke='%23C9A227' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #141A2E; --navy-2: #1B2340; --navy-3: #232C4F;
+    --gold: #C9A227; --gold-light: #E8C66A; --lapis: #1F4E8C; --sky: #4A8CC7; --teal: #2E7F86;
+    --cream: #F2E6C9; --ink: #E9E4D6; --muted: #A9AFC4;
+    --line: rgba(201, 162, 39, 0.28); --radius: 14px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: var(--ink); font: 400 17px/1.7 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold-light); overflow-wrap: anywhere; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 720px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--cream); margin: 0; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(20, 26, 46, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 600; }
+  .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav ul a:hover, .nav ul a[aria-current] { color: var(--cream); }
+
+  .post-head { padding: 72px 0 24px; }
+  .post-head h1 { font-size: clamp(36px, 5.5vw, 56px); margin: 14px 0 12px; }
+  .meta { color: var(--sky); font-size: 14.5px; font-weight: 600; }
+  .dante { font-family: Fraunces, Georgia, serif; color: var(--gold-light); font-style: italic; margin: 18px 0 0; }
+  article { padding: 8px 0 56px; }
+  article h2 { font-size: clamp(24px, 3vw, 30px); margin: 44px 0 14px; }
+  article p, article li { margin: 0 0 16px; }
+  article ul, article ol { padding-left: 24px; margin: 0 0 16px; }
+  article li { margin-bottom: 8px; }
+  article strong { color: var(--cream); }
+  article code { background: var(--navy-3); padding: 1px 6px; border-radius: 6px; font-size: 15px; overflow-wrap: anywhere; }
+  article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+
+  .signup-box { background: var(--navy-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin: 0 0 72px; }
+  .signup-box h2 { font-size: 24px; margin-bottom: 8px; }
+  .signup { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .signup input { flex: 1 1 240px; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy); color: var(--cream); font: inherit; font-size: 16px; }
+  .signup input::placeholder { color: var(--muted); }
+  .signup input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.primary { background: var(--gold); color: var(--navy); }
+  .btn.primary:hover { background: var(--gold-light); }
+  .fine { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 860px) {
+    .post-head { padding: 48px 0 16px; }
+    .nav ul { gap: 16px; }
+    .nav ul li.wide { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Virgil Governance AI, home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F4E8C"/><path d="M16 16 L32 50 L48 16" fill="none" stroke="#C9A227" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Virgil Governance AI
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="wide"><a href="/#approach">Approach</a></li>
+        <li class="wide"><a href="/#guardrails">Guardrails</a></li>
+        <li><a href="/blog/" aria-current="page">Newsletter</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow">
+    <div class="post-head">
+      <div class="eyebrow"><a href="/blog/" style="color:inherit;text-decoration:none">What Is This I Hear?</a> · Issue 5</div>
+      <h1>Who presses the button?</h1>
+      <div class="meta">Tuesday, December 15, 2026 · Aaron Ellis</div>
+      <p class="dante">“Maestro, che è quel ch’i’ odo?” (Inferno III). AI tools and trends, explained in full.</p>
+    </div>
+    <article>
+<p>Last issue we asked who checks the checker. This week is about the last step: the send, the spend, the submit. Agents can do almost all of the work now. Somebody still presses the button. Three stories about who that is: a thief, a small-business owner, and a job seeker.</p>
+<hr>
+<h2>1. One line of text, an $82,314 bill</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/nateherkai">@nateherkai</a> explained API keys in plain terms. A small team's usual AI bill was about $180 a month. Someone stole their key, and the bill jumped to over $82,000 in two days. (<a href="https://www.instagram.com/reel/Dgn4qfvhDdf/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> It checks out against <a href="https://www.theregister.com/security/2026/03/03/dev-stunned-by-82k-gemini-api-key-bill-after-theft/4925029">The Register</a> (Mar 3):</p>
+<ul>
+<li>A three-developer company in Mexico was billed $82,314.44 over February 11 and 12. Most of it went to Google's Gemini models.</li>
+<li>The twist: Google's <code>AIza</code> keys were long described as fine to put in web pages for Maps and Firebase. Once Gemini was turned on in the same project, those same keys could call Gemini too. As Truffle Security put it, "Your public Maps key is now a Gemini credential."</li>
+<li>Truffle found 2,863 live keys like that by scanning public websites.</li>
+<li>Google told The Register it now detects and blocks leaked keys that try to reach Gemini. It wouldn't say whether the team has to pay.</li>
+</ul>
+<p>The bigger picture is worse. GitGuardian counted 28.65 million new secrets (keys, passwords, tokens) posted on public GitHub in 2025, up 34%. Commits made with Claude Code's help leaked secrets at 3.2%, about double the 1.5% baseline. GitGuardian's own read: people are moving fast and not checking, not that AI is the problem. (<a href="https://blog.gitguardian.com/nhi-security-in-the-age-of-ai/">GitGuardian</a>)</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>A key is a button anyone can press.</strong> Whoever holds it spends on your account. If a browser can read it, so can anyone. Call the AI from your own server, not from the page.</li>
+<li><strong>Set a hard cap, not just an alert.</strong> An alert tells you after the money is gone. A cap stops the spend.</li>
+<li><strong>Old keys get new powers.</strong> Nobody changed that Maps key. The project around it changed. Check what each key can reach, and delete the ones you don't use.</li>
+<li><strong>The coding agent is the likeliest leak.</strong> Run a secrets scanner before anything merges.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it.</strong> This afternoon, set a spending cap on every AI account you have. Then look at where your keys live.</p>
+<hr>
+<h2>2. An office of AI agents that asks before it sends</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/githubprojects">@githubprojects</a> featured Don't Be Michael, a free desktop app that runs a small office of Claude Code agents on your computer. An AI office manager, Michael, routes your email and admin work to the right "team member." (<a href="https://www.instagram.com/reel/DgpjO8NPMt2/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> It checks out against the <a href="https://dontbemichael.com/">project's site</a> and <a href="https://github.com/agentvivekkumar/dontbemichael">GitHub</a>:</p>
+<ul>
+<li>Free and open source (MIT). No paid version. Mac and Windows 11.</li>
+<li>Each team member (finance, admin, customer support, sales, HR, IT and more) is a Claude Code agent with its own folder and memory.</li>
+<li>Michael hands out the work and checks in "when something needs a yes." Those land on a "Needs you" board.</li>
+<li>You set send rights per mailbox: draft only, send on approval, or can send.</li>
+<li>Work, memory and mailbox passwords are kept on your computer. The app says it sends no usage data, only failure reports.</li>
+<li>It runs on your Claude plan or an Anthropic API key. That's the real cost.</li>
+</ul>
+<p>Keep in mind: it's young (version 0.6, about 1,500 GitHub stars) and built by one maintainer, Vivek Kumar. Outlook and Microsoft 365 aren't supported yet.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>The approval board is the feature.</strong> The agents draft. You say yes. Don't hand out "can send" to save a few clicks.</li>
+<li><strong>Local covers the app, not the model.</strong> The app keeps your files at home, but the agents run on Claude. Your email still goes to Anthropic's models to be read and answered.</li>
+<li><strong>Mailbox passwords on your machine are now your job.</strong> Back them up, and know where they live.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it, slowly.</strong> Put it on a spare machine. Connect one mailbox, set it to "send on approval," and watch the board for a week before it touches anything real.</p>
+<hr>
+<h2>3. A job-search agent that won't apply for you</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/gregisenberg">@gregisenberg</a> shared two AI job-search tools. The one worth your time is career-ops. It scores jobs, tailors your CV and drafts the application. Then it stops. (<a href="https://www.instagram.com/reel/DgnrnhuxVKs/">reel</a>) His reel is a "comment JOB and I'll DM you" lead magnet. You don't need the DM. The links are below.</p>
+<p><strong>The fuller picture:</strong> It checks out against <a href="https://github.com/career-ops-hq/career-ops">career-ops on GitHub</a> and <a href="https://career-ops.org/">career-ops.org</a>:</p>
+<ul>
+<li>Free and open source (MIT), with about 88,000 GitHub stars. It runs inside coding tools like Claude Code, Codex and Cursor.</li>
+<li>It checks a posting is still live, then scores it 1 to 5 against your CV. Below 4.0, it tells you not to apply. You can override it.</li>
+<li>It tailors your CV as a PDF and drafts answers to the application form. A check stops a CV whose numbers or facts aren't in your own material.</li>
+<li>It never submits. "You press Submit," says the README. Email mode is drafts only. There's no mail-sending code in it at all.</li>
+<li>No telemetry and no backend of its own. Your CV goes only to the AI model you choose.</li>
+</ul>
+<p>Its creator, Santiago Fernández, built it for his own search. His count: 740 listings evaluated, 68 applications, 12 interviews, one offer. He landed a Head of Applied AI role.</p>
+<p>The other tool in the reel, treg, finds hiring managers' work emails for a few cents. It's three months old, in early access, and has no SOC 2 security audit yet. I'm skipping it for now.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>"Drafts only" is a design choice. Look for it.</strong> A tool that can't submit can't embarrass you at 2 AM. Its own legal note admits the no-submit rule rests partly on prompts, and models can misbehave. So watch it when it fills in a live form.</li>
+<li><strong>The fact check matters most here.</strong> An AI that pads a CV to raise a match score is lying in your name. Read every CV before it goes out anyway.</li>
+<li><strong>Your work history goes to your model.</strong> Pick a provider you trust with it, or use a local model.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it</strong> if you're job hunting. Let it filter and draft. The story you tell about your work, and the Submit button, stay yours.</p>
+<hr>
+<h2>The takeaway</h2>
+<p>Three buttons this week. A thief pressed one, and a small team got an $82,314 bill. An office of agents waits for its owner to press one. A job-search agent fills in every field and leaves the last one to you. The work can be automated. The button is the decision. Know who holds it, and keep the ones that matter for yourself.</p>
+<p>See you Thursday.</p>
+<p>Aaron Ellis</p>
+<p>Virgil Governance AI</p>
+<p><em>AI helps with research and drafting. I read, edit and approve every issue before it goes out.</em></p>
+    </article>
+    <div class="signup-box">
+      <h2>Get the next issue</h2>
+      <p style="margin:0;color:var(--muted)">Free. Mondays and Thursdays.</p>
+      <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/VGA" method="post">
+        <label class="sr" for="bd-email">Email address</label>
+        <input type="email" name="email" id="bd-email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn primary" type="submit">Subscribe</button>
+      </form>
+      <p class="fine">You'll get a confirmation email first, and you can unsubscribe any time. Also on <a href="/blog/feed.xml">RSS</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Virgil Governance AI</span>
+    <span><a href="/">Home</a> · <a href="/blog/">All issues</a> · <a href="/blog/feed.xml">RSS</a> · <a href="mailto:hello@virgilgovernanceai.com">hello@virgilgovernanceai.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
