@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who said yes? · What Is This I Hear? · Virgil Governance AI</title>
+<meta name="description" content="An agent that turns on unless you say no, one that watches your screen live, and an open-source one that runs on your own machine.">
+<meta property="og:title" content="Who said yes?">
+<meta property="og:description" content="An agent that turns on unless you say no, one that watches your screen live, and an open-source one that runs on your own machine.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#141A2E">
+<link rel="alternate" type="application/rss+xml" title="What Is This I Hear?" href="/blog/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141A2E'/%3E%3Cpath d='M16 16 L32 50 L48 16' fill='none' stroke='%23C9A227' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #141A2E; --navy-2: #1B2340; --navy-3: #232C4F;
+    --gold: #C9A227; --gold-light: #E8C66A; --lapis: #1F4E8C; --sky: #4A8CC7; --teal: #2E7F86;
+    --cream: #F2E6C9; --ink: #E9E4D6; --muted: #A9AFC4;
+    --line: rgba(201, 162, 39, 0.28); --radius: 14px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: var(--ink); font: 400 17px/1.7 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold-light); overflow-wrap: anywhere; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 720px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--cream); margin: 0; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(20, 26, 46, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 600; }
+  .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav ul a:hover, .nav ul a[aria-current] { color: var(--cream); }
+
+  .post-head { padding: 72px 0 24px; }
+  .post-head h1 { font-size: clamp(36px, 5.5vw, 56px); margin: 14px 0 12px; }
+  .meta { color: var(--sky); font-size: 14.5px; font-weight: 600; }
+  .dante { font-family: Fraunces, Georgia, serif; color: var(--gold-light); font-style: italic; margin: 18px 0 0; }
+  article { padding: 8px 0 56px; }
+  article h2 { font-size: clamp(24px, 3vw, 30px); margin: 44px 0 14px; }
+  article p, article li { margin: 0 0 16px; }
+  article ul, article ol { padding-left: 24px; margin: 0 0 16px; }
+  article li { margin-bottom: 8px; }
+  article strong { color: var(--cream); }
+  article code { background: var(--navy-3); padding: 1px 6px; border-radius: 6px; font-size: 15px; overflow-wrap: anywhere; }
+  article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+
+  .signup-box { background: var(--navy-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin: 0 0 72px; }
+  .signup-box h2 { font-size: 24px; margin-bottom: 8px; }
+  .signup { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .signup input { flex: 1 1 240px; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy); color: var(--cream); font: inherit; font-size: 16px; }
+  .signup input::placeholder { color: var(--muted); }
+  .signup input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.primary { background: var(--gold); color: var(--navy); }
+  .btn.primary:hover { background: var(--gold-light); }
+  .fine { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 860px) {
+    .post-head { padding: 48px 0 16px; }
+    .nav ul { gap: 16px; }
+    .nav ul li.wide { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Virgil Governance AI, home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F4E8C"/><path d="M16 16 L32 50 L48 16" fill="none" stroke="#C9A227" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Virgil Governance AI
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="wide"><a href="/#approach">Approach</a></li>
+        <li class="wide"><a href="/#guardrails">Guardrails</a></li>
+        <li><a href="/blog/" aria-current="page">Newsletter</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow">
+    <div class="post-head">
+      <div class="eyebrow"><a href="/blog/" style="color:inherit;text-decoration:none">What Is This I Hear?</a> · Issue 7</div>
+      <h1>Who said yes?</h1>
+      <div class="meta">Thursday, December 17, 2026 · Aaron Ellis</div>
+      <p class="dante">“Maestro, che è quel ch’i’ odo?” (Inferno III). AI tools and trends, explained in full.</p>
+    </div>
+    <article><p>Tuesday's issue asked who can stop it. This week the agents moved closer: into the inbox, onto the screen, onto your own computer. So the question comes before the stop. Who said yes in the first place? Three answers this week. A setting that says yes for you today. A live screen feed you say yes to with one click. And a version where you say yes to everything, because you run it.</p>
+<hr>
+<h2>1. Today, silence means yes</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/omniconflux">@omniconflux</a> flagged a date: Claude Duet, Anthropic's proactive agent, switches on for Team plans today, December 17, unless an owner keeps it off. (<a href="https://www.instagram.com/reel/Dg-uvOavHnF/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> It checks out against <a href="https://support.claude.com/articles/17631495">Anthropic's help page for Duet</a>:</p>
+<ul>
+<li>Duet works through the day on its own. It checks the tools you connect, like Gmail, Google Calendar, Google Drive and Slack, and picks up work. It runs on its own computer in the cloud, so it keeps going after you close the app. It can start Claude Code sessions.</li>
+<li>It's on Pro, Max, Ultra and Team plans in 153 countries, at no extra cost. Plans billed in the EEA, the UK or Switzerland aren't covered yet. Enterprise is a private beta.</li>
+<li>The date: "Claude Duet turns on for Team plans in supported countries on December 17, 2026." An owner can pick "Keep disabled" under Organization settings &gt; Products &gt; Claude Duet. If no one picks, it turns on. Some organizations, like those with network egress turned off, aren't switched on automatically.</li>
+<li>No extra charge, but it isn't free. Background work like the morning brief counts toward your weekly usage limit.</li>
+<li>Anthropic says it's built to ask before important actions, and "may make small changes without asking."</li>
+</ul>
+<p>The reel says Duet asks for approval about a third less often. I couldn't find that number in Anthropic's pages, so it's out. The back half of the reel is a pitch for OmniConFlux's own closed beta.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>A default is a decision.</strong> On a Team plan, doing nothing today is choosing yes. Make the choice on purpose, not when the usage report arrives.</li>
+<li><strong>The connectors are the permission.</strong> Each one you add is something it reads before you ask. Start with the few the work needs. A task it finds in an email is someone else's words, not your instruction.</li>
+<li><strong>Fewer asks make each ask matter more.</strong> If it only stops for the big things, read those prompts. Don't click through.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Team owners: decide today.</strong> Keep it disabled until you know which connectors and approvals you want, then trial it small. <strong>Individuals: try it</strong> with read-mostly connectors first.</p>
+<hr>
+<h2>2. A yes that sees everything on screen</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/kem_glitch">@kem_glitch</a> (Kem Tossoun) shared a clip from OpenAI's Skydive launch. ChatGPT watches your screen as live video and listens while you talk, then does the work. In the clip, Steve Way, an editor who can't use a keyboard after an injury, edits video in Premiere by voice. (<a href="https://www.instagram.com/reel/Dg-JwB7tgQV/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> It checks out against <a href="https://openai.com/index/meet-skydive/">OpenAI's launch post</a> (Dec 14):</p>
+<ul>
+<li>It's in the ChatGPT desktop app, Mac only for now. Pro users outside the EEA, Switzerland and the UK get it, plus Business Premium users everywhere.</li>
+<li>The speed claim is OpenAI's own: "17× faster" on the Default tier and "26× faster" on Fastest, measured by how quickly it sees and clicks. On a full-task test, about 2 minutes per task instead of 11.</li>
+<li>The 26x is the top plan only. Fastest is for "ChatGPT Pro 500" users. Even there, OpenAI lists 2.7 hours a week of Fastest if you spend your whole allowance on it.</li>
+<li>On privacy, OpenAI says screen images, video and audio "are never stored or retained." The exception: if its safety checks flag a concern, it may keep a transcript, a text summary of the screen, and a record of what Skydive did.</li>
+<li>To stop it: the stop button, Escape twice, or the start shortcut. Moving your mouse takes control back. It pauses before some actions, like sending a message or deleting files for good.</li>
+</ul>
+<p>The accessibility story is real, and it matters. For someone who can't use a keyboard, this isn't a convenience. It's also the demo, picked to show it at its best. Kem ends with a plug for his own GlitchCatClub.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>A live feed sees everything visible.</strong> Notifications, chats, other people's work. Close what it doesn't need before you start.</li>
+<li><strong>"Never stored" is a promise, not a lock.</strong> It's the vendor's word, with a stated exception. Weigh it like any vendor promise.</li>
+<li><strong>Fast means fewer chances to catch it.</strong> Start in apps where mistakes can be undone. Not email, banking or anything live.</li>
+<li><strong>Scope it, don't ban it.</strong> Guardrails that make this useless for Steve Way are the wrong guardrails.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it</strong> if you have access, on work you can undo, with notifications off. Treat turning it on as a permission decision, not a settings toggle.</p>
+<hr>
+<h2>3. The yes you keep at home</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/githubprojects">@githubprojects</a> put Skydive next to Mercury Agent, an open-source agent whose Optimus plugin already sees your screen and uses your mouse and keyboard. The caption asks if OpenAI is copying it. (<a href="https://www.instagram.com/reel/Dg-ghm1utFO/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> The tool is real. The copying claim is not shown. From <a href="https://github.com/cosmicstack-labs/mercury-agent">the GitHub repo</a>:</p>
+<ul>
+<li>It's free and open source (MIT license), with about 4,300 stars on GitHub.</li>
+<li>It runs on your computer. Config, memory, chats and API keys live in a folder on your machine (<code>~/.mercury</code>). You bring your own model keys, or run a local model with Ollama or LM Studio.</li>
+<li>Optimus "sees the screen, moves the mouse, types, and opens apps" on Mac, Windows and Linux, by chat or by voice.</li>
+<li>It has permission modes ("Ask Me" asks before anything outside your allowed folders and commands) and a daily token budget.</li>
+<li>You can reach it from Telegram, Discord, Slack, Signal and, with a plugin, WhatsApp.</li>
+</ul>
+<p>I couldn't confirm when Optimus shipped. The repo's changelog has no dates. Nothing I found shows OpenAI took anything from it. Screen-and-voice control is where everyone is heading this month. The honest story: an own-your-keys version of this week's headline feature already exists.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>Self-hosted changes who you trust, not whether you must.</strong> Your screen stays on your machine and the code is readable. But now you're the security team for an agent with your screen, files and accounts.</li>
+<li><strong>Keys on disk are keys at risk.</strong> That folder holds your API keys. Protect it like a password store.</li>
+<li><strong>Every chat channel is a door.</strong> If it listens on Telegram or WhatsApp, anyone who reaches that chat can give it instructions. Connect only the channels you'll watch.</li>
+<li><strong>Read the installer.</strong> The quick install pipes a script from the web straight into your shell. Use npm or build from source instead.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it</strong> in a virtual machine or on a spare computer, with a local model and no real accounts. <strong>Skip</strong> the "OpenAI copied it" story until someone shows proof.</p>
+<hr>
+<h2>The takeaway</h2>
+<p>Three yeses this week. One you give by doing nothing. One you give with a click, trusting a promise about what happens to your screen. One you give to yourself, and then you're the one who has to keep it safe. None of them is wrong. The mistake is not knowing you said it. Before an agent can read your inbox or move your mouse, someone should have decided, on purpose, what it can touch and how to take it back.</p>
+<p>See you Monday.</p>
+<p>Aaron Ellis</p>
+<p>Virgil Governance AI</p>
+<p><em>AI helps with research and drafting. I read, edit and approve every issue before it goes out.</em></p>
+    </article>
+    <div class="signup-box">
+      <h2>Get the next issue</h2>
+      <p style="margin:0;color:var(--muted)">Free. Mondays and Thursdays.</p>
+      <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/VGA" method="post">
+        <label class="sr" for="bd-email">Email address</label>
+        <input type="email" name="email" id="bd-email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn primary" type="submit">Subscribe</button>
+      </form>
+      <p class="fine">You'll get a confirmation email first, and you can unsubscribe any time. Also on <a href="/blog/feed.xml">RSS</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Virgil Governance AI</span>
+    <span><a href="/">Home</a> · <a href="/blog/">All issues</a> · <a href="/blog/feed.xml">RSS</a> · <a href="mailto:hello@virgilgovernanceai.com">hello@virgilgovernanceai.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
