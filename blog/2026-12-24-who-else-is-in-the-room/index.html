@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who else is in the room? · What Is This I Hear? · Virgil Governance AI</title>
+<meta name="description" content="An assistant that watches through your camera, a coding agent you can talk to, and a checklist for the guests on your own website.">
+<meta property="og:title" content="Who else is in the room?">
+<meta property="og:description" content="An assistant that watches through your camera, a coding agent you can talk to, and a checklist for the guests on your own website.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#141A2E">
+<link rel="alternate" type="application/rss+xml" title="What Is This I Hear?" href="/blog/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141A2E'/%3E%3Cpath d='M16 16 L32 50 L48 16' fill='none' stroke='%23C9A227' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root {
+    --navy: #141A2E; --navy-2: #1B2340; --navy-3: #232C4F;
+    --gold: #C9A227; --gold-light: #E8C66A; --lapis: #1F4E8C; --sky: #4A8CC7; --teal: #2E7F86;
+    --cream: #F2E6C9; --ink: #E9E4D6; --muted: #A9AFC4;
+    --line: rgba(201, 162, 39, 0.28); --radius: 14px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: var(--ink); font: 400 17px/1.7 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold-light); overflow-wrap: anywhere; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 720px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--cream); margin: 0; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(20, 26, 46, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 600; }
+  .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav ul a:hover, .nav ul a[aria-current] { color: var(--cream); }
+
+  .post-head { padding: 72px 0 24px; }
+  .post-head h1 { font-size: clamp(36px, 5.5vw, 56px); margin: 14px 0 12px; }
+  .meta { color: var(--sky); font-size: 14.5px; font-weight: 600; }
+  .dante { font-family: Fraunces, Georgia, serif; color: var(--gold-light); font-style: italic; margin: 18px 0 0; }
+  article { padding: 8px 0 56px; }
+  article h2 { font-size: clamp(24px, 3vw, 30px); margin: 44px 0 14px; }
+  article p, article li { margin: 0 0 16px; }
+  article ul, article ol { padding-left: 24px; margin: 0 0 16px; }
+  article li { margin-bottom: 8px; }
+  article strong { color: var(--cream); }
+  article code { background: var(--navy-3); padding: 1px 6px; border-radius: 6px; font-size: 15px; overflow-wrap: anywhere; }
+  article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+
+  .signup-box { background: var(--navy-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin: 0 0 72px; }
+  .signup-box h2 { font-size: 24px; margin-bottom: 8px; }
+  .signup { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .signup input { flex: 1 1 240px; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--navy); color: var(--cream); font: inherit; font-size: 16px; }
+  .signup input::placeholder { color: var(--muted); }
+  .signup input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.primary { background: var(--gold); color: var(--navy); }
+  .btn.primary:hover { background: var(--gold-light); }
+  .fine { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 860px) {
+    .post-head { padding: 48px 0 16px; }
+    .nav ul { gap: 16px; }
+    .nav ul li.wide { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Virgil Governance AI, home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F4E8C"/><path d="M16 16 L32 50 L48 16" fill="none" stroke="#C9A227" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Virgil Governance AI
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="wide"><a href="/#approach">Approach</a></li>
+        <li class="wide"><a href="/#guardrails">Guardrails</a></li>
+        <li><a href="/blog/" aria-current="page">Newsletter</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow">
+    <div class="post-head">
+      <div class="eyebrow"><a href="/blog/" style="color:inherit;text-decoration:none">What Is This I Hear?</a> · Issue 8</div>
+      <h1>Who else is in the room?</h1>
+      <div class="meta">Thursday, December 24, 2026 · Aaron Ellis</div>
+      <p class="dante">“Maestro, che è quel ch’i’ odo?” (Inferno III). AI tools and trends, explained in full.</p>
+    </div>
+    <article><p>Last Thursday's issue asked who said yes. This week is about everyone else. One new tool watches through your camera. One listens while you code. And the website you built with AI may be letting in guests you never met. So before you open the door: who else is in the room, and did they agree to be there?</p>
+<hr>
+<h2>1. The camera sees everyone</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/nateherkai">@nateherkai</a> (Nate Herk) tested GPT-Live-1.2, OpenAI's new voice model that watches through your camera while it talks. It counted his squats, then called out his lunge without being asked. It got 16 of 17 finger counts right. Calling a football game, it fell behind the score. (<a href="https://www.instagram.com/reel/DhGkdBSvE12/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> It checks out against <a href="https://openai.com/index/introducing-gpt-live-1-2/">OpenAI's launch post</a> (Dec 18), its <a href="https://deploymentsafety.openai.com/gpt-live-1-2">system card</a> and its <a href="https://developers.openai.com/api/docs/pricing">API pricing</a>:</p>
+<ul>
+<li>It's now the default voice model for ChatGPT Plus, Pro, Business and Enterprise, with live video and screen sharing on iOS and Android. Free and Go get a smaller, audio-only version.</li>
+<li>It doesn't watch a smooth video. It gets "a continual sample of video frames." OpenAI doesn't say how many per second.</li>
+<li>OpenAI's own warning: it may miss quick movements, misread small text, or say you finished a step you skipped. Nate's missed finger and late score are that warning, on camera.</li>
+<li>The system card says not to rely on it to watch your surroundings or alert you to an emergency. Its video safety checks run after the fact and "cannot interrupt a model response in real time."</li>
+<li>In the API it's $0.07 a minute with video, billed by the second. Nate's "$4.20 an hour" is right for voice and video. The model and tool calls behind it cost extra.</li>
+</ul>
+<p>What I couldn't find: how long OpenAI keeps the video or shared-screen frames. The pages I checked don't say. The system card does say sampled frames from flagged chats can be seen by safety reviewers.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>One tap, many people.</strong> You turned the camera on. Your kids, your coworker and the whiteboard behind you didn't. Point it at the task, not the room.</li>
+<li><strong>No stated limit is not a limit.</strong> Until OpenAI says how long video is kept, treat the camera like a broadcast.</li>
+<li><strong>A coach, not a guard.</strong> It's fine for guided tasks you can check. It's not a safety monitor, and OpenAI says so.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it</strong> for setup help, form checks or counting reps, with a person checking the result. <strong>Skip it</strong> for anything where a missed frame matters, and keep work screens off camera.</p>
+<hr>
+<h2>2. You can talk. Only a click says yes.</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/chase.h.ai">@chase.h.ai</a> (Chase) walked through voice conversations in Claude Code. You click a button, talk normally, interrupt it, and steer several builds out loud. His honest catch: safety approvals still need a click on screen. The post ends with a comment-for-a-link pitch for his paid masterclass. (<a href="https://www.instagram.com/p/DhCdT8LnMuz/">post</a>)</p>
+<p><strong>The fuller picture:</strong> It checks out against <a href="https://claude.com/changelog/voice-conversations-in-claude-code">Anthropic's changelog</a> (Dec 15) and its <a href="https://support.claude.com/en/articles/11101966-use-voice-mode">voice mode help page</a>:</p>
+<ul>
+<li>It's a beta on Pro, Max, Ultra and Team plans. You select "Talk to Claude" in the desktop app or at claude.ai/code. It works in local and cloud sessions.</li>
+<li>It also works in the Claude mobile app, but only for cloud sessions. The pages I checked don't mention the terminal or VS Code.</li>
+<li>The help page: "Permission prompts and plan approvals still appear on screen for you to answer."</li>
+<li>For voice mode in general, Anthropic says conversations count toward your usage limits, and by default it doesn't keep the audio. I couldn't find either rule stated for Claude Code calls specifically.</li>
+<li>"Voice 2.0" is Chase's name for it, not Anthropic's.</li>
+</ul>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>Keep the click.</strong> Talking is how you steer. A click on screen is how you approve. That split is the guardrail. Be wary of any future "approve by voice" shortcut.</li>
+<li><strong>An open mic hears the room.</strong> Whatever's said nearby while the call is live can end up in the session. Talk about client work only where you'd type it.</li>
+<li><strong>Spoken is easy to mishear.</strong> Read the session before you merge, not just the spoken summary.</li>
+<li><strong>Three builds by voice is three reviews.</strong> Talking makes launching work cheaper. It doesn't make checking it cheaper.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it</strong> for brainstorming and steering if your plan has the beta. Keep approvals on screen and read what it did before you merge.</p>
+<hr>
+<h2>3. Your website has guests too</h2>
+<p><strong>What they said:</strong> <a href="https://www.instagram.com/nateherkai">@nateherkai</a> again, with a prompt to run before you launch a site you built with AI. It checks five things: policies that match what the site does, accessibility, fonts loaded from your own server, an unsubscribe link in every marketing email, and renewal terms by the Pay button. You comment "SUED" to get it, so it's a lead magnet. All five items are shown in the reel. (<a href="https://www.instagram.com/reel/DhDgv4qJ1bq/">reel</a>)</p>
+<p><strong>The fuller picture:</strong> The scary numbers are real, with some context:</p>
+<ul>
+<li><strong>The lawsuits.</strong> The law firm <a href="https://www.jdsupra.com/legalnews/federal-court-website-accessibility-1182174/">Seyfarth Shaw counted 3,117</a> website accessibility lawsuits in U.S. federal court in 2025, up 27% from 2024. State court cases aren't in that number.</li>
+<li><strong>The fonts.</strong> In January 2022, <a href="https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2022-N-612?hl=true">a Munich court</a> (in German) ordered a site to pay one visitor €100. Loading Google Fonts had sent the visitor's IP address to Google without consent. The court said the site could have used the fonts without contacting Google. That's one German ruling under EU privacy law, not a U.S. rule.</li>
+<li><strong>The emails.</strong> In the U.S., <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">the FTC says</a> marketing email must explain clearly how to opt out, and you have 10 business days to honor it. Business-to-business email counts too.</li>
+<li><strong>The limit.</strong> A prompt can't finish the accessibility job. The <a href="https://www.w3.org/WAI/test-evaluate/">W3C</a>, which writes the web's accessibility standards, says "no tool alone can determine" whether a site meets them. It takes a person.</li>
+</ul>
+<p>Nate says it himself: it's not a lawyer. Neither am I.</p>
+<p><strong>The guardrails angle:</strong></p>
+<ol>
+<li><strong>Every outside script is a guest.</strong> Fonts, analytics, chat widgets, embedded video. Each can send your visitors' data somewhere. List them, and drop what you don't need.</li>
+<li><strong>A policy has to be true.</strong> AI can write a privacy policy in seconds. It may not know which tools you added last month. A policy that doesn't match the site is a false statement with your name on it.</li>
+<li><strong>Check before the step you can't undo.</strong> All five are easier to fix before launch than after a complaint.</li>
+</ol>
+<p><strong>Try it or skip it:</strong> <strong>Try it</strong> on any site you run, even an old one. Then put the mouse away and try to finish your own checkout or signup form with only the keyboard. <strong>Skip</strong> treating the output as legal cover. For real exposure, ask a lawyer.</p>
+<hr>
+<h2>The takeaway</h2>
+<p>Everything this week came with a guest list. The camera sees whoever walks by. The mic hears whoever is talking. The website quietly introduces your visitors to companies they never chose. None of that is a reason to stay out. It's a reason to decide, before you start, who gets let in and what they can take with them. And to keep the yes with a person.</p>
+<p>See you Monday.</p>
+<p>Aaron Ellis</p>
+<p>Virgil Governance AI</p>
+<p><em>AI helps with research and drafting. I read, edit and approve every issue before it goes out.</em></p>
+    </article>
+    <div class="signup-box">
+      <h2>Get the next issue</h2>
+      <p style="margin:0;color:var(--muted)">Free. Mondays and Thursdays.</p>
+      <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/VGA" method="post">
+        <label class="sr" for="bd-email">Email address</label>
+        <input type="email" name="email" id="bd-email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn primary" type="submit">Subscribe</button>
+      </form>
+      <p class="fine">You'll get a confirmation email first, and you can unsubscribe any time. Here's the <a href="/privacy/">privacy policy</a>. Also on <a href="/blog/feed.xml">RSS</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Virgil Governance AI · <a href="/privacy/">Privacy</a></span>
+    <span><a href="/">Home</a> · <a href="/blog/">All issues</a> · <a href="/blog/feed.xml">RSS</a> · <a href="mailto:hello@virgilgovernanceai.com">hello@virgilgovernanceai.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
